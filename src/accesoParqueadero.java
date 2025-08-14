@@ -10,18 +10,21 @@ public class accesoParqueadero {
         System.out.println("Hora de llegada: (Formato de 24 horas)");
         int horaLlegada = scanner.nextInt();
 
-        double costoInicial =  0;
+        double costoInicial;
 
-        if (tipoVehiculo.equals("carro")) {
-            costoInicial = 10000;
-        } else if (tipoVehiculo.equals("moto")) {
-            costoInicial = 5000;
-        } else if (tipoVehiculo.equals("bicicleta")) {
-            costoInicial = 2000;
-        } else {
-            System.out.println("Vehículo iválido.");
-            scanner.close();
-            return;
+        switch (tipoVehiculo.toLowerCase()) {
+            case "carro":
+                costoInicial = 10000;
+                break;
+            case "moto":
+                costoInicial = 5000;
+                break;
+            case "bicicleta":
+                costoInicial = 2000;
+                break;
+            default:
+                System.out.println("Vehículo iválido.");
+                return;
         }
         if (horaLlegada > 20) {
             costoInicial = (costoInicial* 0.20) + costoInicial;

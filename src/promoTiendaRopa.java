@@ -1,27 +1,29 @@
-import java.util.Locale;
+
 import java.util.Scanner;
 
 public class promoTiendaRopa {
     public static void main (String[] args){
         Scanner scanner = new Scanner(System.in);
-
         System.out.println("Qué tipo de prenda deseas comprar? (Camisa, pantalón o chaqueta)");
         String tipoPrenda = scanner.nextLine().toLowerCase();
 
 
 
-        double costoPrenda = 0;
+        double costoPrenda;
 
-        if (tipoPrenda.equals("camisa")) {
-            costoPrenda = 50000;
-        } else if (tipoPrenda.equals("pantalon")) {
-            costoPrenda = 90000;
-        } else if (tipoPrenda.equals("chaqueta")) {
-            costoPrenda = 120000;
-        } else {
-            System.out.println("Prenda no disponible :(");
-            scanner.close();
-            return;
+        switch (tipoPrenda.toLowerCase()) {
+            case "camisa":
+                costoPrenda = 50000;
+                break;
+            case "pantalon":
+                costoPrenda = 90000;
+                break;
+            case "chaqueta":
+                costoPrenda = 120000;
+                break;
+            default:
+                System.out.println("Prenda no disponible :(");
+                return;
         }
 
         System.out.println("¿Cuántas prendas deseas comprar?");
